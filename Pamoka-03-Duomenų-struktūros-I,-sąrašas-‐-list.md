@@ -4,7 +4,7 @@ Sąrašas (`list`) Python kalboje yra kintama duomenų struktūra, kuri gali tal
 
 Naudojant sąrašus galima atlikti daugybę veiksmų: pridėti naujus elementus, pašalinti esamus, keisti elementus, iteruoti per sąrašą, skaičiuoti elementų skaičių, rikiuoti ir t.t.
 
-## **Sąrašų metodai**
+### **Sąrašų metodai**
 
 Išmoksime dirbti su sąrašais ir jų metodais. Bus apžvelgti šie veiksmai:
 
@@ -69,7 +69,7 @@ sarasas[0] = "lapkritis"
 print(sarasas)  # ['lapkritis', 'vasaris', 'kovas']
 ```
 
-**Sąrašų iteravimas**
+### **Sąrašų iteravimas**
 
 Bus apžvelgti šie veiksmai:
 
@@ -132,7 +132,7 @@ for elem in skaiciai[::2]:
 print(suma)  # 60
 ```
 
-**Python integruotos funkcijos galinčios dirbti su sąrašais**
+### **Python integruotos funkcijos galinčios dirbti su sąrašais**
 
 Kai kurios integruotos, bendros paskirties Python funkcijos, taip pat dirba su sąrašais.
 
@@ -157,7 +157,7 @@ print(max(skaiciai))  # 111
 print(min(skaiciai))  # 7
 ```
 
-**Sąrašų indeksavimas**
+### **Sąrašų indeksavimas**
 
 Sąrašai indeksuojami analogiškai kaip `str` tipas ir yra galimi tie patys veiksmai:
 
@@ -195,7 +195,7 @@ print(
 )
 ```
 
-**Tuple – nekintami sąrašai**
+### **Tuple – nekintami sąrašai**
 
 Tuple savybės:
 
@@ -234,7 +234,7 @@ months = months + ("lapkritis", "gruodis")
 print(months)  # ('sausis', 'vasaris', 'kovas', 'balandis', 'gegužė', 'birželis', 'sausis', 'lapkritis', 'gruodis')
 ```
 
-**Sąrašai sąrašuose**
+### **Sąrašai sąrašuose**
 
 Sudėtinių sąrašų panaudojimas:
 
@@ -294,7 +294,7 @@ print("Programuotojų skaičius yra", pozicijos.count("programuotojas"))  # Prog
 # TODO perdaryti, kad atlyginimų fondas ir programuotojai būtų suskaičiuoti naudojant 1 for ciklą
 ```
 
-**String metodai sąrašams**
+### **String metodai sąrašams**
 
 Kai kurie str metodai sąveikauja su sąrašais:
 
