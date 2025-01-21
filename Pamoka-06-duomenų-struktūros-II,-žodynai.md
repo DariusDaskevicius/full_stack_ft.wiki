@@ -54,7 +54,11 @@ print(person_info["occupation"]["workplace"])   # Uni of Berlin
 ### Iteracija per žodyną
 
 Kaip naudojamas `for` ciklas iteruoti per žodyną `person_info`, kad būtų atspausdinti visi raktai ir jų reikšmės.
-
+```
+# dict for cikle
+for key, value in person_info.items():
+    print(key, value)
+```
 ### Klaida
 
 Paskutiniame kodo fragmente bandoma pasiekti raktą `"spouse"`, kurio nėra žodyne, todėl įvyksta klaida.
