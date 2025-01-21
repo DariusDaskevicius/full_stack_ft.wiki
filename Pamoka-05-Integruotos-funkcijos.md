@@ -124,10 +124,10 @@ res = round(x, 5)  # Grąžins 1.12346
 ```
 
 **`sorted` – rikiuoja duomenis didėjimo arba mažėjimo tvarka.**
-
+```
 skaiciai = [5, 1, 0, 100, 20]
 res = sorted(skaiciai)  # Grąžins [0, 1, 5, 20, 100]
-
+```
 **Lietuviškų raidžių rikiavimas:**
 
 Naudojant `locale`, galima tinkamai rikiuoti tekstą su lietuviškomis raidėmis:
