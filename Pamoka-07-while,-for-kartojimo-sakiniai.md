@@ -1,6 +1,6 @@
 # Kartojimo sakiniai: while ir for
 
-while ciklas:
+## while ciklas:
 
 `while` ciklas naudojamas, kai reikia vykdyti tam tikrą kodą tol, kol tenkinama nurodyta sąlyga. Pavyzdžiui:
 
