@@ -1,6 +1,6 @@
 # Comprehensions sudarymas ir filtravimo operacijos
 
-`Comprehensions `(sutrumpintos sąrašų, žodynų, aibių ir kitų struktūrų sudarymo konstrukcijos) leidžia lengvai kurti naujus sąrašus ar kitas struktūras iš esamų duomenų, naudojant ciklus, sąlyginius sakinius ir įvairias operacijas. Pagrindiniai veiksmai gali būti apimantys tiek duomenų transformacijas, tiek filtravimą.
+`Comprehensions` (sutrumpintos sąrašų, žodynų, aibių ir kitų struktūrų sudarymo konstrukcijos) leidžia lengvai kurti naujus sąrašus ar kitas struktūras iš esamų duomenų, naudojant ciklus, sąlyginius sakinius ir įvairias operacijas. Pagrindiniai veiksmai gali būti apimantys tiek duomenų transformacijas, tiek filtravimą.
 
 ***
 
