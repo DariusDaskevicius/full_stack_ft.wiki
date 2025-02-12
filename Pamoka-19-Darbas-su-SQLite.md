@@ -8,29 +8,14 @@ SQLite yra lengvas, integruotas duomenų bazių valdymo mechanizmas, kuris dažn
 
 ## Prisijungimas prie Duomenų Bazės
 
-Prisijungimui prie SQLite duomenų bazės naudojamas `sqlite3` modulis.
-
 ```python
 import sqlite3
 
-# Sukuriamas ryšys su duomenų baze
-conn = sqlite3.connect("asmenys.db")
-
-# Sukuriamas kursorius užklausų vykdymui
-c = conn.cursor()
-```
-
-- **`connect()`** funkcija atidaro arba sukuria nurodytą duomenų bazę.
-- **Kursorius (`cursor()`)** leidžia vykdyti SQL užklausas.
-
-### Papildomi pavyzdžiai
-
-```python
-# Prisijungimas prie naujos duomenų bazės "mokykla.db"
-conn = sqlite3.connect("mokykla.db")
+# Prisijungimas prie duomenų bazės
+conn = sqlite3.connect("pavyzdys.db")
 c = conn.cursor()
 
-# Sukuriama nauja lentelė
+# Lentelės sukūrimas
 c.execute('''CREATE TABLE IF NOT EXISTS studentai (
                 vardas TEXT,
                 pavarde TEXT,
@@ -40,133 +25,70 @@ conn.commit()
 conn.close()
 ```
 
+---
+
+## Duomenų Įterpimas (INSERT)
+
 ```python
-# Automatinis prisijungimas naudojant with
-with sqlite3.connect("biblioteka.db") as conn:
+import sqlite3
+
+# Įterpiamas naujas studentas
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
-    c.execute('''CREATE TABLE IF NOT EXISTS knygos (
-                    pavadinimas TEXT,
-                    autorius TEXT,
-                    metai INTEGER)''')
+    c.execute("INSERT INTO studentai (vardas, pavarde, klase) VALUES (?, ?, ?)",
+              ("Jonas", "Jonaitis", 10))
 ```
 
 ---
 
-## SQL Užklausų Vykdymas
-
-### Duomenų Skaitymas (SELECT)
+## Duomenų Skaitymas (SELECT)
 
 ```python
-query = "SELECT ROWID, * FROM asmenys;"
-res = c.execute(query)
+import sqlite3
 
-# Rezultatų nuskaitymas
-fetch_res = c.fetchall()
-for row in fetch_res:
-    print(*row)
-```
-
-#### Papildomi pavyzdžiai
-
-```python
-# Atrenkami tik studentai iš 10 klasės
-query = "SELECT vardas, pavarde FROM studentai WHERE klase = 10;"
-
-with sqlite3.connect("mokykla.db") as conn:
+# Nuskaitomi visi studentai
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
-    for row in c.execute(query):
+    for row in c.execute("SELECT * FROM studentai"):
         print(row)
 ```
 
-```python
-# Gauti visus knygų pavadinimus
-with sqlite3.connect("biblioteka.db") as conn:
-    c = conn.cursor()
-    for row in c.execute("SELECT pavadinimas FROM knygos"):
-        print(row[0])
-```
+---
 
-### Duomenų Įterpimas (INSERT)
+## Duomenų Atnaujinimas (UPDATE)
 
 ```python
-query = "INSERT INTO asmenys VALUES('Jonas', 'Jonaitis', 1990, 1500);"
-with conn:
-    c.execute(query)
-```
+import sqlite3
 
-#### Papildomi pavyzdžiai
-
-```python
-# Dinaminis duomenų įterpimas
-vardas = "Tomas"
-pavarde = "Tomaitis"
-klase = 11
-
-query = "INSERT INTO studentai (vardas, pavarde, klase) VALUES (?, ?, ?)"
-
-with sqlite3.connect("mokykla.db") as conn:
-    c = conn.cursor()
-    c.execute(query, (vardas, pavarde, klase))
-```
-
-```python
-# Knygos įrašymas
-with sqlite3.connect("biblioteka.db") as conn:
-    c = conn.cursor()
-    c.execute("INSERT INTO knygos VALUES (?, ?, ?)", ("1984", "George Orwell", 1949))
-```
-
-### Duomenų Atnaujinimas (UPDATE)
-
-```python
-rowid = int(input("Įveskite redaguojamo asmens id: "))
-atlyginimas = float(input("Įveskite naują atlyginimą: "))
-query = f"UPDATE asmenys SET atlyginimas={atlyginimas} WHERE ROWID={rowid}"
-
-with conn:
-    c.execute(query)
-```
-
-#### Papildomi pavyzdžiai
-
-```python
 # Atnaujinamas studento klasės lygis
-with sqlite3.connect("mokykla.db") as conn:
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
-    c.execute("UPDATE studentai SET klase = 12 WHERE vardas = 'Tomas'")
-```
+    c.execute("UPDATE studentai SET klase = 11 WHERE vardas = 'Jonas'")
 
-```python
-# Atnaujinamas knygos pavadinimas
-with sqlite3.connect("biblioteka.db") as conn:
+# Patikriname atnaujinimą
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
-    c.execute("UPDATE knygos SET pavadinimas = 'Gyvulių ūkis' WHERE pavadinimas = '1984'")
+    for row in c.execute("SELECT * FROM studentai"):
+        print(row)
 ```
 
-### Duomenų Ištrynimas (DELETE)
+---
+
+## Duomenų Ištrynimas (DELETE)
 
 ```python
-rowid = int(input("Įveskite trinamo asmens id: "))
-query = f"DELETE FROM asmenys WHERE ROWID={rowid}"
+import sqlite3
 
-with conn:
-    c.execute(query)
-```
-
-#### Papildomi pavyzdžiai
-
-```python
 # Ištrinamas studentas pagal vardą
-with sqlite3.connect("mokykla.db") as conn:
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
-    c.execute("DELETE FROM studentai WHERE vardas = 'Tomas'")
-```
+    c.execute("DELETE FROM studentai WHERE vardas = 'Jonas'")
 
-```python
-# Knygos ištrynimas pagal pavadinimą
-with sqlite3.connect("biblioteka.db") as conn:
+# Patikriname trynimą
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
-    c.execute("DELETE FROM knygos WHERE pavadinimas = 'Gyvulių ūkis'")
+    for row in c.execute("SELECT * FROM studentai"):
+        print(row)
 ```
 
 ---
@@ -174,24 +96,10 @@ with sqlite3.connect("biblioteka.db") as conn:
 ## Lentelės Sukūrimas
 
 ```python
-query = """
-CREATE TABLE IF NOT EXISTS asmenys (
-    vardas TEXT,
-    pavarde TEXT,
-    gimetai INTEGER,
-    atlyginimas FLOAT
-);
-"""
+import sqlite3
 
-with conn:
-    c.execute(query)
-```
-
-#### Papildomas pavyzdys
-
-```python
 # Sukuriama lentelė mokytojams
-with sqlite3.connect("mokykla.db") as conn:
+with sqlite3.connect("pavyzdys.db") as conn:
     c = conn.cursor()
     c.execute('''
         CREATE TABLE IF NOT EXISTS mokytojai (
@@ -206,18 +114,23 @@ with sqlite3.connect("mokykla.db") as conn:
 
 ## Naudojimosi Praktikos
 
-1. **Naudoti `with conn:`** – automatiškai valdo transakcijas ir užtikrina saugų duomenų įrašymą.
-2. **Naudoti parametrizuotas užklausas** duomenų saugumui užtikrinti:
+### Parametrizuota Užklausa
 
 ```python
-query = "INSERT INTO asmenys (vardas, pavarde, gimetai, atlyginimas) VALUES (?, ?, ?, ?)"
-with conn:
-    c.execute(query, ("Tomas", "Tomaitis", 1995, 1800))
+import sqlite3
+
+# Įterpiamas mokytojas su saugia parametrizuota užklausa
+with sqlite3.connect("pavyzdys.db") as conn:
+    c = conn.cursor()
+    c.execute("INSERT INTO mokytojai (vardas, pavarde, dalykas) VALUES (?, ?, ?)",
+              ("Tomas", "Tomaitis", "Matematika"))
 ```
 
-3. **Uždaryti ryšį:**
+### Uždarymo Praktika
 
 ```python
+# Ryšio uždarymas
+conn = sqlite3.connect("pavyzdys.db")
 conn.close()
 ```
 
