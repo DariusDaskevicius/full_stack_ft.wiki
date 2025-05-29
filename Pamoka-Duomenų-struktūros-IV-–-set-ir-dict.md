@@ -86,16 +86,6 @@ unikalūs = set(skaiciai)
 print(unikalūs)  # {1, 2, 3, 4, 5}
 </code></pre>
 <hr>
-<h2>Užduotys</h2>
-<h3>Užduotis 1:</h3>
-<p>Sukurk <code inline="">set</code> su skaičiais nuo 1 iki 5. Tada pridėk 3 ir 6. Kiek skaičių yra rinkinyje?</p>
-<h3>Užduotis 2:</h3>
-<p>Sukurk <code inline="">dict</code>, kuriame būtų informacija apie automobilį: markė, modelis, metai. Išvesk visus raktus ir reikšmes.</p>
-<h3>Užduotis 3:</h3>
-<p>Iš sąrašo žodžių <code inline="">["obuolys", "bananas", "obuolys", "vyšnia"]</code> sukurk rinkinį. Kiek skirtingų vaisių yra?</p>
-<h3>Užduotis 4:</h3>
-<p>Sukurk <code inline="">dict</code> su studentų vardais ir jų pažymiais. Rask vidurkį.</p>
-<hr>
 <h2>Apibendrinimas</h2>
 
 Duomenų struktūra | Aprašymas | Kada naudoti?
