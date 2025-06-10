@@ -1,49 +1,55 @@
-Galutinė Užduotis: Knygų Bibliotekos Sistema
-Šioje užduotyje naudosime viską, ką išmokome šiame pokalbyje: klases, metodus, sąrašų
-valdymą, paveldimumą, datetime modulį, try-except, *args, **kwargs, ir dar daugiau.
-Užduotis: Sukurkite paprastą bibliotekos valdymo
-sistemą
-1. Reikalavimai:
-• Sukurti dvi klases: Book ir Library.
-• Naudoti datetime modulį knygų paskolos laikotarpiams valdyti.
-• Naudoti *args ir **kwargs knygų filtravimui.
-• Naudoti try-except klaidų valdymui.
-2. Žingsniai:
-ŽINGSNIS 1: Sukurkite klasę Book
-• Laukai:
-o title (pavadinimas)
-o author (autorius)
-o year (išleidimo metai)
-o available (ar knyga prieinama) – pagal nutylėjimą True
-• Metodai:
-o __str__ – grąžina informaciją apie knygą gražiu formatu.
-o is_classic() – grąžina True, jei knyga išleista daugiau nei prieš 50 metų.
-ŽINGSNIS 2: Sukurkite klasę Library
-• Laukai:
-o books (sąrašas, kuriame saugomos knygos)
-• Metodai:
-o add_book(book) – prideda naują Book objektą į biblioteką.
-o display_books() – atvaizduoja visas knygas bibliotekoje.
-o borrow_book(title) – leidžia pasiskolinti knygą, jei ji prieinama.
-▪ Naudoti try-except, kad suvaldytumėte klaidas (pvz., jei knygos
-nėra).
-o return_book(title) – leidžia grąžinti knygą.
-o filter_books(*args, **kwargs) – leidžia filtruoti knygas pagal autorių,
-metus ar pavadinimą.
-▪ Pvz.: filter_books(author="Jonas") arba
-filter_books(year=2000)
-ŽINGSNIS 3: Naudokite datetime paskolos valdymui
-• Kai vartotojas pasiskolina knygą, įrašykite paskolos datą.
-• Pridėkite metodą due_date(), kuris grąžins datą, kada knyga turi būti grąžinta
-(pvz., po 14 dienų).
-ŽINGSNIS 4: Sukurkite sąveiką su vartotoju
-• Naudokite while ciklą, kad vartotojas galėtų:
-o Pridėti naują knygą į biblioteką.
-o Peržiūrėti visą bibliotekos knygų sąrašą.
-o Pasiskolinti knygą.
-o Grąžinti knygą.
-o Filtruoti knygas pagal autorių, metus ar pavadinimą.
-o Išeiti iš programos.
-3. Papildomos Sąlygos:
-• Naudokite try-except klaidoms suvaldyti, pvz., neteisingai įvedus metus.
-• Naudokite *args ir **kwargs knygų filtravimui pagal skirtingus kriterijus.
+# <font face="Comic Sans MS">Knygų Bibliotekos Sistema</font>
+
+## <font face="Comic Sans MS">Užduotis:</font>
+<font face="Comic Sans MS">Sukurkite paprastą bibliotekos valdymo sistemą</font>
+
+## <font face="Comic Sans MS">Reikalavimai:</font>
+* <font face="Comic Sans MS">Sukurti dvi klases: **Book** ir **Library**.</font>
+* <font face="Comic Sans MS">Naudoti **datetime** modulį knygų paskolos laikotarpiams valdyti.</font>
+* <font face="Comic Sans MS">Naudoti ***args** ir **kwargs** knygų filtravimui.</font>
+* <font face="Comic Sans MS">Naudoti **try-except** klaidų valdymui.</font>
+
+---
+
+## <font face="Comic Sans MS">Žingsniai:</font>
+
+### <font face="Comic Sans MS">ŽINGSNIS 1: Sukurkite klasę **Book**</font>
+* <font face="Comic Sans MS">**Laukai:**</font>
+    * <font face="Comic Sans MS">`title` (pavadinimas)</font>
+    * <font face="Comic Sans MS">`author` (autorius)</font>
+    * <font face="Comic Sans MS">`year` (išleidimo metai)</font>
+    * <font face="Comic Sans MS">`available` (ar knyga prieinama) – pagal nutylėjimą `True`</font>
+* <font face="Comic Sans MS">**Metodai:**</font>
+    * <font face="Comic Sans MS">`__str__` – grąžina informaciją apie knygą gražiu formatu.</font>
+    * <font face="Comic Sans MS">`is_classic()` – grąžina `True`, jei knyga išleista daugiau nei prieš 50 metų.</font>
+
+---
+
+### <font face="Comic Sans MS">ŽINGSNIS 2: Sukurkite klasę **Library**</font>
+* <font face="Comic Sans MS">**Laukai:**</font>
+    * <font face="Comic Sans MS">`books` (sąrašas, kuriame saugomos knygos)</font>
+* <font face="Comic Sans MS">**Metodai:**</font>
+    * <font face="Comic Sans MS">`add_book(book)` – prideda naują **Book** objektą į biblioteką.</font>
+    * <font face="Comic Sans MS">`display_books()` – atvaizduoja visas knygas bibliotekoje.</font>
+    * <font face="Comic Sans MS">`borrow_book(title)` – leidžia pasiskolinti knygą, jei ji prieinama.</font>
+        * <font face="Comic Sans MS">Naudoti **try-except**, kad suvaldytumėte klaidas (pvz., jei knygos nėra).</font>
+    * <font face="Comic Sans MS">`return_book(title)` – leidžia grąžinti knygą.</font>
+    * <font face="Comic Sans MS">`filter_books(*args, **kwargs)` – leidžia filtruoti knygas pagal autorių, metus ar pavadinimą.</font>
+        * <font face="Comic Sans MS">Pvz.: `filter_books(author="Jonas")` arba `filter_books(year=2000)`</font>
+
+---
+
+### <font face="Comic Sans MS">ŽINGSNIS 3: Naudokite **datetime** paskolos valdymui</font>
+* <font face="Comic Sans MS">Kai vartotojas pasiskolina knygą, įrašykite paskolos datą.</font>
+* <font face="Comic Sans MS">Pridėkite metodą `due_date()`, kuris grąžins datą, kada knyga turi būti grąžinta (pvz., po 14 dienų).</font>
+
+---
+
+### <font face="Comic Sans MS">ŽINGSNIS 4: Sukurkite sąveiką su vartotoju</font>
+* <font face="Comic Sans MS">Naudokite **while** ciklą, kad vartotojas galėtų:</font>
+    * <font face="Comic Sans MS">Pridėti naują knygą į biblioteką.</font>
+    * <font face="Comic Sans MS">Peržiūrėti visą bibliotekos knygų sąrašą.</font>
+    * <font face="Comic Sans MS">Pasiskolinti knygą.</font>
+    * <font face="Comic Sans MS">Grąžinti knygą.</font>
+    * <font face="Comic Sans MS">Filtruoti knygas pagal autorių, metus ar pavadinimą.</font>
+    * <font face="Comic Sans MS">Išeiti iš programos.</font>
